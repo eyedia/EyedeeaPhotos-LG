@@ -62,14 +62,19 @@ export function useWebOSOkKey(onOk) {
   }, [onOk]);
 }
 
-export function launchWebOSApp() {
-  if (typeof window === 'undefined' || !window.webOS?.platform?.tv) {
-    return;
+/**
+ * Ask webOS to show the system exit popup / return to the launcher.
+ * Required when appinfo.json has disableBackHistoryAPI: true.
+ */
+export function requestWebOSPlatformBack() {
+  if (typeof window === 'undefined' || typeof window.webOS?.platformBack !== 'function') {
+    return false;
   }
 
   try {
-    window.webOS.platformBack?.();
+    window.webOS.platformBack();
+    return true;
   } catch {
-    // Optional platform hook
+    return false;
   }
 }

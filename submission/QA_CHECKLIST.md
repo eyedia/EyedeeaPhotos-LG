@@ -34,6 +34,7 @@ Mark each **PASS** before submit.
 - [ ] Up/Down: show controls; D-pad moves focus; OK activates focused control
 - [ ] Red color button: opens Settings (red hint under gear)
 - [ ] Back key: closes panels; from Settings returns to View (does not open Settings from View)
+- [ ] Back key on login / slideshow (panels closed): system exit popup or launcher bar appears
 - [ ] Settings shows signed-in user name and email
 - [ ] Log out returns to fresh device code screen
 

@@ -3,7 +3,7 @@ import { useAuthStore } from './stores/authStore';
 import DeviceCodeScreen from './screens/DeviceCodeScreen';
 import ViewScreen from './screens/ViewScreen';
 import SettingsScreen from './screens/SettingsScreen';
-import { useWebOSBackKey } from './hooks/useWebOSRemote';
+import { requestWebOSPlatformBack, useWebOSBackKey } from './hooks/useWebOSRemote';
 
 const SCREENS = {
   deviceCode: 'deviceCode',
@@ -46,7 +46,10 @@ export default function App() {
         setScreen(SCREENS.view);
         return true;
       }
-      return false;
+      // Login / device-code, or slideshow with nothing to close:
+      // with disableBackHistoryAPI, the app must request platform exit.
+      requestWebOSPlatformBack();
+      return true;
     }, [screen])
   );
 

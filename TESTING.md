@@ -100,13 +100,13 @@ Weather is fetched from the **API** (`/weather/current`), not the activate page.
 npm run dev:prod
 ```
 
-Opens `http://localhost:5175` (fixed port) with production endpoints.
+Opens `http://localhost:6001` (or `PORT` from `.env` / `.env.local`) with production endpoints.
 
 ```powershell
 npm run dev
 ```
 
-Opens `http://localhost:5175` (fixed port) with local dev endpoints.
+Opens `http://localhost:6001` (or `PORT` from `.env` / `.env.local`) with local dev endpoints.
 
 ### Viewport
 

@@ -40,9 +40,9 @@ Device activation  ──(sign in)──►  Slideshow (View)  ◄──►  Set
 | Current screen | Back button |
 |----------------|-------------|
 | **Slideshow** — info or history panel **open** | Closes panel (stays on slideshow) |
-| **Slideshow** — panels **closed** | Not handled by the app (platform / exit behavior) |
+| **Slideshow** — panels **closed** | `webOS.platformBack()` → system exit popup / launcher |
 | **Settings** | Returns to **Slideshow** |
-| **Device activation** | Not handled by the app (platform / browser default) |
+| **Device activation** | `webOS.platformBack()` → system exit popup / launcher |
 
 ---
 
@@ -60,7 +60,7 @@ The main photo viewer. Photo advance is **server-driven** (`refresh_client`). On
 | **Up / Down** | Show controls and place / move **focus** on icons |
 | **Left / Right** | If a control is focused: move focus. Otherwise: previous / next photo |
 | **OK** | If a control is focused: activate it. Otherwise: toggle **photo info** |
-| **Back** | Close info/history panel if open; otherwise leave to platform |
+| **Back** | Close info/history panel if open; otherwise `webOS.platformBack()` (exit popup / launcher) |
 
 ### Focusable controls (D-pad)
 
@@ -137,6 +137,7 @@ Clicking **Back** or **Log out** performs the same action as OK when that button
 | Button | Action |
 |--------|--------|
 | **OK** | **Refresh** only when activation codes are exhausted or an error is shown |
+| **Back** | `webOS.platformBack()` → system exit popup / launcher |
 | Other keys | No app-specific mapping during normal code display |
 
 Activation itself happens on the web at the URL shown on screen (`eyedeeaphotos.com/activate` or your dev URL).
@@ -153,7 +154,7 @@ When the API cannot be reached during activation, a **Reload** icon button is sh
 
 | ← / → | ↑ / ↓ | OK | Red | Back |
 |-------|-------|----|-----|------|
-| Photo prev/next *or* move focus | Show controls + move focus | Focused icon, else info | Settings | Close panel |
+| Photo prev/next *or* move focus | Show controls + move focus | Focused icon, else info | Settings | Close panel, else exit popup |
 
 ### Settings
 
