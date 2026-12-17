@@ -13,5 +13,9 @@
   "iconColor": "#000000",
   "requiredMemory": 50,
   "supportTouchMode": "virtual",
-  "transparent": false
+  "transparent": false,
+  "screenSaverProperties": {
+    "preferredType": 3
+  },
+  "useGalleryMode": true
 }
